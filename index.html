@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hardik Gokhale — Supply Chain & Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET ─────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0C; --surface:#111115; --card:#18181F; --border:#2A2A35;
+  --amber:#F5A623; --amber2:#FFCA5C; --teal:#2EBFA5;
+  --text:#E2E2E8; --muted:#888899;
+  --mono:'IBM Plex Mono',monospace; --serif:'Lora',serif; --display:'Bebas Neue',sans-serif;
+  --radius:6px; --side:1.2rem;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.7;overflow-x:hidden;word-break:break-word;overflow-wrap:break-word}
+a{color:var(--amber);text-decoration:none}
+a:hover{color:var(--amber2)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:2px}
+
+/* ── NAV ───────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem var(--side);
+  background:rgba(10,10,12,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.05em;color:var(--amber)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--amber)}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:6px;min-width:32px;min-height:32px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:1px;transition:.3s}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── HERO ──────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:7rem var(--side) 4rem;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.3;pointer-events:none;
+}
+.hero-glow{
+  position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(245,166,35,.09) 0%,transparent 70%);
+  top:-80px;right:-80px;pointer-events:none;
+  animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.12);opacity:1}}
+.hero-content{position:relative;max-width:860px;width:100%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;
+  color:var(--teal);text-transform:uppercase;
+  border:1px solid var(--teal);padding:.3rem .75rem;border-radius:2px;margin-bottom:1.4rem;
+  opacity:0;animation:fadeUp .6s .2s forwards;
+}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-name{
+  font-family:var(--display);font-size:clamp(3.2rem,14vw,9rem);line-height:.92;letter-spacing:.02em;
+  opacity:0;animation:fadeUp .7s .35s forwards;
+}
+.hero-name span{color:var(--amber)}
+.hero-title{font-family:var(--mono);font-size:clamp(.75rem,2.5vw,1rem);color:var(--muted);letter-spacing:.06em;margin-top:.9rem;opacity:0;animation:fadeUp .7s .5s forwards}
+.hero-desc{max-width:540px;font-size:.95rem;color:var(--muted);margin-top:1.2rem;line-height:1.85;opacity:0;animation:fadeUp .7s .65s forwards}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;opacity:0;animation:fadeUp .7s .8s forwards}
+.btn{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.75rem 1.5rem;border-radius:var(--radius);cursor:pointer;transition:all .25s;
+  display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+}
+.btn-primary{background:var(--amber);color:#0A0A0C;border:none;font-weight:700}
+.btn-primary:hover{background:var(--amber2);transform:translateY(-2px);color:#0A0A0C}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  animation:bounce 2s infinite;
+}
+.hero-scroll::after{content:'';width:1px;height:36px;background:linear-gradient(var(--amber),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── METRICS ───────────────────────────────────────────────────── */
+#metrics{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem var(--side)}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1100px;margin:0 auto}
+.metric-card{
+  text-align:center;padding:1.2rem .6rem;
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--card);
+  position:relative;overflow:hidden;transition:transform .3s,border-color .3s;
+}
+.metric-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,.04),transparent);pointer-events:none}
+.metric-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.metric-val{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.8rem);color:var(--amber);line-height:1}
+.metric-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:.4rem;line-height:1.3}
+
+/* ── SECTION BASE ──────────────────────────────────────────────── */
+section{padding:4.5rem var(--side)}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:var(--teal);text-transform:uppercase;margin-bottom:.6rem}
+.section-title{font-family:var(--display);font-size:clamp(2rem,7vw,4rem);line-height:1;letter-spacing:.02em;margin-bottom:2rem}
+.section-title span{color:var(--amber)}
+
+/* ── SUPPLY CHAIN FLOW ─────────────────────────────────────────── */
+#flow{background:var(--surface)}
+.flow-track{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;margin-top:1.5rem;width:100%}
+.flow-node{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
+.flow-icon{
+  width:clamp(44px,8vw,64px);height:clamp(44px,8vw,64px);border-radius:50%;
+  border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;
+  font-size:clamp(.9rem,2.5vw,1.4rem);background:var(--card);
+  transition:.3s;animation:nodeIn .5s both;flex-shrink:0;
+}
+.flow-node:nth-child(1) .flow-icon{animation-delay:.1s}
+.flow-node:nth-child(3) .flow-icon{animation-delay:.3s}
+.flow-node:nth-child(5) .flow-icon{animation-delay:.5s}
+.flow-node:nth-child(7) .flow-icon{animation-delay:.7s}
+.flow-node:nth-child(9) .flow-icon{animation-delay:.9s}
+@keyframes nodeIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.flow-icon:hover{background:var(--amber)}
+.flow-label{font-family:var(--mono);font-size:clamp(.48rem,.9vw,.62rem);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;text-align:center;margin-top:.5rem;line-height:1.3}
+.flow-arrow{height:2px;flex:0 1 40px;min-width:8px;background:linear-gradient(90deg,var(--amber),var(--teal));position:relative;align-self:center;margin-bottom:1.8rem;flex-shrink:1}
+.flow-arrow::after{content:'';position:absolute;right:-5px;top:-4px;border:5px solid transparent;border-left-color:var(--teal)}
+
+/* ── ABOUT ─────────────────────────────────────────────────────── */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:.9rem;line-height:1.9}
+.about-text strong{color:var(--text)}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;padding:.28rem .6rem;border:1px solid var(--border);border-radius:2px;color:var(--muted);text-transform:uppercase;transition:.2s}
+.tag:hover{border-color:var(--amber);color:var(--amber)}
+.about-info{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.72rem;flex-wrap:wrap}
+.info-row:last-child{border-bottom:none}
+.info-key{color:var(--muted);letter-spacing:.07em;white-space:nowrap}
+.info-val{color:var(--text);text-align:right;flex:1;min-width:0}
+.gpa-badge{display:inline-block;background:var(--amber);color:#0A0A0C;font-weight:700;padding:.12rem .45rem;border-radius:3px}
+
+/* ── EXPERIENCE / TIMELINE ─────────────────────────────────────── */
+#experience{background:var(--bg)}
+.timeline{position:relative;padding-left:2.2rem}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(var(--amber),var(--teal),transparent)}
+.timeline-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-16px);transition:all .55s ease}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+.timeline-dot{position:absolute;left:-2.2rem;top:.45rem;width:14px;height:14px;border-radius:50%;border:2px solid var(--amber);background:var(--bg);transition:.3s;flex-shrink:0}
+.timeline-item:hover .timeline-dot{background:var(--amber)}
+.timeline-meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;color:var(--teal);text-transform:uppercase;margin-bottom:.35rem}
+.timeline-company{font-family:var(--display);font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:.03em;color:var(--text);margin-bottom:.1rem;line-height:1.1}
+.timeline-role{font-family:var(--mono);font-size:.75rem;color:var(--amber);margin-bottom:.9rem}
+.timeline-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem}
+.timeline-card ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.timeline-card li{font-size:.85rem;color:var(--muted);line-height:1.75;padding-left:1.1rem;position:relative}
+.timeline-card li::before{content:'▸';color:var(--amber);position:absolute;left:0;top:0}
+.timeline-card li strong{color:var(--amber2)}
+
+/* ── SKILLS ────────────────────────────────────────────────────── */
+#skills{background:var(--surface)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;transition:.3s}
+.skill-group:hover{border-color:var(--amber)}
+.skill-group-title{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;color:var(--teal);text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-pill{font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;padding:.25rem .55rem;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);border-radius:3px;color:var(--amber2);transition:.2s}
+.skill-pill:hover{background:rgba(245,166,35,.18);border-color:var(--amber)}
+
+/* ── EDUCATION ─────────────────────────────────────────────────── */
+#education{background:var(--bg)}
+.edu-certs-grid{display:grid;grid-template-columns:3fr 2fr;gap:2rem;align-items:start}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;border-left:3px solid var(--amber)}
+.edu-degree{font-family:var(--display);font-size:clamp(1.3rem,3.5vw,1.6rem);color:var(--text);margin-bottom:.3rem;line-height:1.15}
+.edu-school{font-family:var(--mono);font-size:.7rem;color:var(--teal);letter-spacing:.09em;margin-top:.2rem}
+.edu-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.edu-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.09em;padding:.28rem .6rem;border:1px solid var(--border);border-radius:3px;color:var(--muted);text-transform:uppercase}
+.edu-badge.highlight{border-color:var(--amber);color:var(--amber)}
+.edu-courses{font-family:var(--mono);font-size:.65rem;letter-spacing:.04em;color:var(--muted);margin-top:.9rem;line-height:1.85}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-bottom:.9rem;display:flex;align-items:flex-start;gap:.9rem;transition:.3s}
+.cert-card:hover{border-color:var(--teal);transform:translateX(3px)}
+.cert-icon{font-size:1.3rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(46,191,165,.1);border-radius:var(--radius);flex-shrink:0}
+.cert-name{font-family:var(--mono);font-size:.73rem;color:var(--text);font-weight:600;line-height:1.4}
+.cert-issuer{font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:.2rem;line-height:1.4}
+
+/* ── CONTACT ───────────────────────────────────────────────────── */
+#contact{background:var(--surface);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-text p{color:var(--muted);font-size:.92rem;line-height:1.9;margin-bottom:.9rem}
+.contact-text strong{color:var(--text)}
+.contact-links{display:flex;flex-direction:column;gap:.8rem}
+.contact-link{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.2rem;transition:.3s;min-width:0}
+.contact-link:hover{border-color:var(--amber);transform:translateX(3px)}
+.contact-link-icon{font-size:1.1rem;width:32px;text-align:center;flex-shrink:0}
+.contact-link-info{font-family:var(--mono);min-width:0;overflow:hidden}
+.contact-link-type{font-size:.55rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.contact-link-val{font-size:.72rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── FOOTER ────────────────────────────────────────────────────── */
+footer{text-align:center;padding:1.5rem var(--side);font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted);border-top:1px solid var(--border)}
+footer span{color:var(--amber)}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — TABLET 768px
+═══════════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  :root{--side:1.1rem}
+  /* Nav */
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;
+    flex-direction:column;gap:0;list-style:none;
+    background:var(--surface);border-bottom:1px solid var(--border);
+    padding:.5rem 0;z-index:999;
+  }
+  .nav-links.open{display:flex}
+  .nav-links li a{display:block;padding:.85rem var(--side);font-size:.75rem;border-bottom:1px solid var(--border)}
+  .nav-links li:last-child a{border-bottom:none}
+  .nav-burger{display:flex}
+  /* Grids → single col */
+  .about-grid,.edu-certs-grid,.contact-grid{grid-template-columns:1fr}
+  /* Flow — shrink further */
+  .flow-arrow{flex:0 1 16px;min-width:4px}
+  /* Timeline fix */
+  .timeline{padding-left:1.8rem}
+  .timeline::before{left:5px}
+  .timeline-dot{left:-1.8rem;width:12px;height:12px}
+  /* Metrics 3 col stays but smaller */
+  .metrics-grid{gap:.6rem}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE 480px
+═══════════════════════════════════════════════════════════════ */
+@media(max-width:480px){
+  :root{--side:.9rem}
+  section{padding:3.5rem var(--side)}
+  /* Hero */
+  #hero{padding:6rem var(--side) 3.5rem}
+  .hero-cta{flex-direction:column;align-items:flex-start}
+  .btn{width:100%;justify-content:center}
+  /* Metrics 2 col on mobile */
+  .metrics-grid{grid-template-columns:1fr 1fr;gap:.5rem}
+  #metrics{padding:2rem var(--side)}
+  /* Flow — vertical stack on very small */
+  .flow-track{flex-direction:column;align-items:center;gap:.6rem}
+  .flow-arrow{width:2px;height:24px;flex:none;min-width:2px;margin-bottom:0;margin-right:0;background:linear-gradient(180deg,var(--amber),var(--teal))}
+  .flow-arrow::after{right:-4px;top:auto;bottom:-6px;border-left-color:transparent;border-top-color:var(--teal);border:5px solid transparent;border-top-color:var(--teal)}
+  .flow-node{flex-direction:row;gap:.9rem;max-width:220px;width:100%}
+  .flow-icon{width:48px;height:48px;flex-shrink:0}
+  .flow-label{text-align:left;margin-top:0;font-size:.65rem}
+  /* Timeline */
+  .timeline{padding-left:1.5rem}
+  .timeline::before{left:4px}
+  .timeline-dot{left:-1.5rem;width:10px;height:10px;top:.5rem}
+  .timeline-card{padding:.9rem}
+  .timeline-card li{font-size:.8rem}
+  /* Info rows wrap cleanly */
+  .info-row{font-size:.68rem}
+  .info-val{text-align:left;width:100%}
+  /* Edu */
+  .edu-card{padding:1.2rem}
+  /* Contact link text */
+  .contact-link-val{font-size:.68rem}
+  /* Skills */
+  .skills-grid{grid-template-columns:1fr}
+  /* Section title smaller */
+  .section-title{margin-bottom:1.4rem}
+  /* About info full width */
+  .about-info{margin-top:.5rem}
+  /* Cert card */
+  .cert-card{padding:1rem}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — SMALL 360px
+═══════════════════════════════════════════════════════════════ */
+@media(max-width:360px){
+  :root{--side:.75rem}
+  .metrics-grid{grid-template-columns:1fr 1fr;gap:.4rem}
+  .metric-val{font-size:1.6rem}
+  .metric-label{font-size:.5rem}
+  .timeline-card li{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">HG.</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">⬡ Available for hire · May 2026</div>
+    <h1 class="hero-name">HARDIK<br/><span>GOKHALE</span></h1>
+    <p class="hero-title">Supply Chain &amp; Operations Professional · Toledo, OH</p>
+    <p class="hero-desc">Turning messy workflows into measurable wins. From slashing order cycle times by 29% to eliminating stockouts — I optimize the systems that move business forward.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">⬡ Get In Touch</a>
+      <a href="#experience" class="btn btn-outline">↓ View My Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- METRICS -->
+<div id="metrics">
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val" data-target="29" data-suffix="%">0%</div>
+      <div class="metric-label">Cycle Time Reduction</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" data-target="30" data-suffix="%">0%</div>
+      <div class="metric-label">Stockout Reduction</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" data-target="15" data-suffix="+">0+</div>
+      <div class="metric-label">SKUs / Shift</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" data-target="100" data-suffix="%">0%</div>
+      <div class="metric-label">Audit Pass Rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" data-target="35" data-suffix="+">0+</div>
+      <div class="metric-label">Vendors Tracked</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" data-target="3.3" data-suffix="" data-decimal="1">0.0</div>
+      <div class="metric-label">GPA / 4.0</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPLY CHAIN FLOW -->
+<section id="flow">
+  <div class="section-inner">
+    <div class="section-label">Core Competency</div>
+    <div class="section-title">The Supply Chain <span>Journey</span></div>
+    <div class="flow-track">
+      <div class="flow-node">
+        <div class="flow-icon">🏭</div>
+        <div class="flow-label">Sourcing &amp;<br/>Procurement</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <div class="flow-icon">📦</div>
+        <div class="flow-label">Inventory<br/>Control</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <div class="flow-icon">🔄</div>
+        <div class="flow-label">Operations &amp;<br/>Planning</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <div class="flow-icon">🚚</div>
+        <div class="flow-label">Logistics &amp;<br/>Distribution</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <div class="flow-icon">📊</div>
+        <div class="flow-label">KPI Tracking &amp;<br/>Improvement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About <span>Me</span></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Supply Chain &amp; Logistics undergraduate</strong> at the University of Toledo (May 2026) who treats every process like a system waiting to be optimized. My lens is simple: if a step doesn't add value, it shouldn't exist.</p>
+        <p>At Chick-fil-A, I applied that mindset to real operations — cutting fulfillment time by <strong>29%</strong>, eliminating stockouts, achieving perfect audit scores, and recovering <strong>$400+ in non-conforming product</strong>.</p>
+        <p>During my internship in India, I built a <strong>35-vendor SLA database</strong>, ran Excel-based demand forecasting, and proposed route changes that projected <strong>₹80K in annual savings</strong>.</p>
+        <p>Six Sigma White Belt certified. Multilingual: English · Hindi · Marathi. Obsessed with building supply chains that are leaner, faster, and more resilient.</p>
+        <div class="about-tags">
+          <span class="tag">Operations</span><span class="tag">Procurement</span>
+          <span class="tag">Inventory Mgmt</span><span class="tag">Demand Planning</span>
+          <span class="tag">Logistics</span><span class="tag">Vendor Mgmt</span>
+          <span class="tag">Lean / Six Sigma</span><span class="tag">3PL</span>
+          <span class="tag">Process Improvement</span>
+        </div>
+      </div>
+      <div class="about-info">
+        <div class="info-row"><span class="info-key">LOCATION</span><span class="info-val">Toledo, OH 43607</span></div>
+        <div class="info-row"><span class="info-key">DEGREE</span><span class="info-val">B.B.A. Logistics &amp; SCM</span></div>
+        <div class="info-row"><span class="info-key">GRADUATION</span><span class="info-val">May 2026</span></div>
+        <div class="info-row"><span class="info-key">GPA</span><span class="info-val"><span class="gpa-badge">3.3 / 4.0</span></span></div>
+        <div class="info-row"><span class="info-key">CERT</span><span class="info-val">Six Sigma White Belt</span></div>
+        <div class="info-row"><span class="info-key">LANGUAGES</span><span class="info-val">EN · HI · MR</span></div>
+        <div class="info-row"><span class="info-key">TARGET</span><span class="info-val">Ops · SCM · Logistics · 3PL</span></div>
+        <div class="info-row"><span class="info-key">STATUS</span><span class="info-val" style="color:var(--teal)">● Open to Work</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Where I've Worked</div>
+    <div class="section-title">Experience <span>&amp; Impact</span></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Aug 2024 – Apr 2026 · Toledo, OH</div>
+        <div class="timeline-company">Chick-fil-A</div>
+        <div class="timeline-role">Operations &amp; Student Manager</div>
+        <div class="timeline-card">
+          <ul>
+            <li>Directed par-level replenishment for <strong>15+ SKUs/shift</strong>, reducing mid-shift stockouts <strong>~30%</strong> and holding food-cost variance within a 2% target.</li>
+            <li>Re-engineered 10-person station-rotation schedule → order fulfillment <strong>4.5 min → 3.2 min (−29%)</strong>, lifting throughput across 100+ customer peak shifts.</li>
+            <li>Deployed daily QC checklists across <strong>6 workstations</strong>; achieved <strong>zero food-safety write-ups</strong> over two consecutive audit cycles.</li>
+            <li>Eliminated 3 redundant hand-off steps via workflow process mapping → <strong>+15% hourly order capacity</strong> with no added headcount.</li>
+            <li>Reconciled daily supplier deliveries; flagged and returned <strong>$400+ in non-conforming product</strong> over 18 months, protecting margin and compliance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">May 2023 – Jul 2023 · Thane, India</div>
+        <div class="timeline-company">Shree Swami Samarth Travels</div>
+        <div class="timeline-role">Marketing &amp; Operations Intern</div>
+        <div class="timeline-card">
+          <ul>
+            <li>Mapped booking workflow; proposed 2 process changes that <strong>reduced lead time ~20%</strong>, validated through a 4-week pilot.</li>
+            <li>Excel pivot analysis on 6-month sales data → recommended 1 low-margin route cut, <strong>projecting ₹80K in annual savings</strong>.</li>
+            <li>Built standardised <strong>vendor database (35+ suppliers)</strong> with SLA fields, cutting query-to-quote from <strong>3 days to under 1 day</strong>.</li>
+            <li>Supported seasonal demand forecasting → resource pre-positioning <strong>2 weeks earlier</strong> than prior cycle.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">What I Bring</div>
+    <div class="section-title">Skills &amp; <span>Tools</span></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">⬡ Supply Chain &amp; Operations</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Inventory Management</span><span class="skill-pill">Par-Level Replenishment</span>
+          <span class="skill-pill">Demand Planning</span><span class="skill-pill">Procurement</span>
+          <span class="skill-pill">Vendor Management</span><span class="skill-pill">Supplier Reconciliation</span>
+          <span class="skill-pill">Quality Control</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">⬡ Logistics &amp; Planning</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Logistics Coordination</span><span class="skill-pill">Workflow Mapping</span>
+          <span class="skill-pill">KPI Tracking</span><span class="skill-pill">Process Improvement</span>
+          <span class="skill-pill">Lean / Six Sigma</span><span class="skill-pill">Scheduling Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">⬡ Software &amp; Tools</div>
+        <div class="skill-pills">
+          <span class="skill-pill">MS Excel</span><span class="skill-pill">Pivot Tables</span>
+          <span class="skill-pill">VLOOKUP</span><span class="skill-pill">Data Validation</span>
+          <span class="skill-pill">LibreOffice Calc</span><span class="skill-pill">SAP Basics</span>
+          <span class="skill-pill">Data Reporting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">⬡ Professional</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Cross-functional Collaboration</span><span class="skill-pill">Root-Cause Analysis</span>
+          <span class="skill-pill">Attention to Detail</span><span class="skill-pill">Technical Documentation</span>
+          <span class="skill-pill">Multilingual</span><span class="skill-pill">Team Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic &amp; Credentials</div>
+    <div class="section-title">Education &amp; <span>Certifications</span></div>
+    <div class="edu-certs-grid">
+      <div>
+        <div class="edu-card">
+          <div class="edu-degree">B.B.A. Logistics &amp; Supply Chain Management</div>
+          <div class="edu-school">University of Toledo · Toledo, OH</div>
+          <div class="edu-meta">
+            <span class="edu-badge highlight">GPA 3.3 / 4.0</span>
+            <span class="edu-badge">Aug 2024 – May 2026</span>
+          </div>
+          <div class="edu-courses">Coursework: Supply Chain Mgmt · Logistics &amp; Transportation · Operations Mgmt · Procurement &amp; Sourcing · Inventory Control · Business Analytics</div>
+        </div>
+      </div>
+      <div>
+        <div class="cert-card">
+          <div class="cert-icon">⚙️</div>
+          <div>
+            <div class="cert-name">Six Sigma White Belt</div>
+            <div class="cert-issuer">Council for Six Sigma Certification (CSSC) · May 2026</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📈</div>
+          <div>
+            <div class="cert-name">Marketing Principles Simternship™</div>
+            <div class="cert-issuer">Demand analysis &amp; strategy in simulated business environment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get In <span>Touch</span></div>
+    <div class="contact-grid">
+      <div class="contact-text">
+        <p>I'm actively seeking <strong>operations, supply chain, logistics, procurement, and inventory management</strong> roles across manufacturing, retail, e-commerce, healthcare, food &amp; beverage, and 3PL sectors.</p>
+        <p>If you're looking for someone who backs every claim with a metric — let's talk.</p>
+        <a href="mailto:hgokhale0108@gmail.com" class="btn btn-primary" style="margin-top:.8rem">✉ Send Email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:hgokhale0108@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div class="contact-link-info">
+            <div class="contact-link-type">Email</div>
+            <div class="contact-link-val">hgokhale0108@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:4193867416" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <div class="contact-link-info">
+            <div class="contact-link-type">Phone</div>
+            <div class="contact-link-val">(419) 386-7416</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/hardik-gokhale0108/" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div class="contact-link-info">
+            <div class="contact-link-type">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/hardik-gokhale0108</div>
+          </div>
+        </a>
+        <div class="contact-link">
+          <div class="contact-link-icon">📍</div>
+          <div class="contact-link-info">
+            <div class="contact-link-type">Location</div>
+            <div class="contact-link-val">Toledo, OH 43607</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Hardik Gokhale</span> · Supply Chain &amp; Operations · Built with precision, like a good supply chain.</p>
+</footer>
+
+<script>
+// NAV BURGER
+function toggleMenu(){
+  const links = document.getElementById('navLinks');
+  const burger = document.getElementById('burger');
+  links.classList.toggle('open');
+  burger.classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('burger').classList.remove('open');
+  });
+});
+
+// COUNTER ANIMATION
+function animateCounters(){
+  document.querySelectorAll('.metric-val').forEach(el=>{
+    const target=parseFloat(el.dataset.target);
+    const suffix=el.dataset.suffix||'';
+    const dec=parseInt(el.dataset.decimal||0);
+    const steps=55; let cur=0; const step=target/steps;
+    const t=setInterval(()=>{
+      cur=Math.min(cur+step,target);
+      el.textContent=cur.toFixed(dec)+suffix;
+      if(cur>=target)clearInterval(t);
+    },1400/steps);
+  });
+}
+
+// INTERSECTION OBSERVER
+let countersRun=false;
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    if(e.target.id==='metrics'&&!countersRun){countersRun=true;animateCounters()}
+    if(e.target.classList.contains('timeline-item'))e.target.classList.add('visible');
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+
+const metricsEl=document.getElementById('metrics');
+if(metricsEl)io.observe(metricsEl);
+document.querySelectorAll('.timeline-item').forEach(el=>io.observe(el));
+
+// ACTIVE NAV
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--amber)':''});
+},{passive:true});
+</script>
+</body>
+</html>
